@@ -24,7 +24,7 @@ Workers are responsible for processing messages when consuming. You define how m
 
 ### Middlewares
 
-It’s a customizable collection of middlewares. This collection is configurable per consumer. Middlewares can be created implementing the `IMessageMiddleware` interface. Each consumer has its own instances of middlewares, so, they aren't shared between consumers but they are shared between [Workers](#workers). You can see more information about middlewares [here](middlewares.md)
+It’s a customizable collection of middlewares. This collection is configurable per consumer. Middlewares can be created by implementing the `IMessageMiddleware` interface. Each consumer has its own instances of middlewares, so, they aren't shared between consumers but they are shared between [Workers](#workers). You can see more information about middlewares [here](middlewares)
 
 ### Offset Manager
 
