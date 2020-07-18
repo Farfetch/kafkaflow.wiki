@@ -1,5 +1,3 @@
-#### Here you can find useful links to our documentation
-
 -   [Consumers](consumers)
 -   [Producers](producers)
 -   [Middlewares](middlewares)
