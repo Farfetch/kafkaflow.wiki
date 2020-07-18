@@ -1,5 +1,3 @@
-# Producers
-
 To produce messages using KafkaFlow you have to configure the producers in the application setup. The producers also support [Middlewares](middlewares.md). You have two ways to configure the producers: [name-based producer](#named-producers) and [type-based producer](#type-based-producers). I highly recommend the read of [Confluent Producer documentation](https://github.com/confluentinc/confluent-kafka-dotnet/wiki/Producer) for better practices when producing messages.
 
 ## Name-based producers
