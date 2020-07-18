@@ -2,7 +2,7 @@ Here is where KafkaFlow shines. Using KafkaFlow you have full control over how t
 
 ## Message Flow
 
-![Message Flow](consumer-flow.jpg)
+![Message Flow](/docs/consumer-flow.jpg)
 
 Every KafkaFlow consumer is composed by a group of components: [Kafka Consumer](#kafka-consumer), [Consumer Worker Pool](#consumer-worker-pool), [Distribution Strategy](#distribution-strategy), [Workers](#workers), [Middlewares](#middlewares), and [Offset Manager](#offset-manager).
 
@@ -34,4 +34,4 @@ It is a component that receives all the offsets from the workers and orchestrate
 
 A sample consumer listening one topic with two [Workers](#workers) having a buffer size of 2 using the **BytesSum** distribution strategy.
 
-![Message Flow animated](consumer-animation.gif)
+![Message Flow animated](/docs/consumer-animation.gif)
