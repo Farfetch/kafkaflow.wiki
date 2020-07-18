@@ -10,9 +10,9 @@ The middlewares are called when the `Produce` or `PoduceAsync` of the `IMessageP
 
 ## Built-in middlewares
 
--   [Serializer](serializer-middleware.md)
--   [Compressor](compressor-middleware.md)
--   [Typed Handler](typed-handler-middleware.md)
+-   [Serializer](serializer-middleware)
+-   [Compressor](compressor-middleware)
+-   [Typed Handler](typed-handler-middleware)
 
 ## Creating a middleware
 
