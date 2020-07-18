@@ -32,7 +32,7 @@ public class Startup
 }
 ```
 
-### A Type Resolver sample
+### Type Resolver sample
 
 ```csharp
 public class SampleMessageTypeResolver : IMessageTypeResolver
