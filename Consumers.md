@@ -1,5 +1,3 @@
-# Consumers
-
 Here is where KafkaFlow shines. Using KafkaFlow you have full control over how to consume the messages. Every consumer has its own [Workers](#workers) and [Middlewares](#middlewares) configuration. You can have multiple consumers consuming the same topic with different consumer groups or one consumer with multiple topics.
 
 ## Message Flow
