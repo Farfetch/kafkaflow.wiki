@@ -2,7 +2,7 @@ To produce messages using KafkaFlow you have to configure the producers in the a
 
 ## Name-based producers
 
-It is used a name to bind the configuration to the producer instance.
+Uses a name to bind the configuration to the producer instance.
 
 ```csharp
 public class Startup
@@ -42,7 +42,7 @@ public class ProductService : IProductService
 
 ## Type-based producers
 
-It is used a class to bind the configuration to the producer instance, this is commonly used when you create a producer class to uncouple the framework stuff of your service classes. For example, you have a `ProductEventsProducer` in your app, you can use this class when configuring the producer to bind the configuration with the instance of `IMessageProducer<ProductEventsProducer>`.
+Uses a class to bind the configuration to the producer instance, this is commonly used when you create a producer class to uncouple the framework stuff of your service classes. For example, you have a `ProductEventsProducer` in your app, you can use this class when configuring the producer to bind the configuration with the instance of `IMessageProducer<ProductEventsProducer>`.
 
 ```csharp
 public class Startup
