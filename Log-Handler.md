@@ -7,4 +7,4 @@ services.AddKafka(
         ...
 ```
 
- **The default implementation is the `NullLogHandler` that ignores every log done by the framework**. The package [KafkaFlow.LogHandler.Console](https://www.nuget.org/packages/KafkaFlow.LogHandler.Console/) can be installed to log the framework messages to the console output, to use it add the method `UseConsoleLog` in the setup.
+ **The default implementation is the `NullLogHandler` that ignores every log done by the framework**. The package [KafkaFlow.LogHandler.Console](https://www.nuget.org/packages/KafkaFlow.LogHandler.Console/) can be installed to log the framework messages to the console output, after the installation, use the method `UseConsoleLog` in the setup.
