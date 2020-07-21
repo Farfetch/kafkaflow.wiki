@@ -1,4 +1,4 @@
-It's a middleware used to serialize and deserialize messages. Install the [KafkaFlow.Serializer](https://www.nuget.org/packages/KafkaFlow.Serializer/) package and add the `AddSerializer` extension method to your producer/consumer middlewares to use it. The method receives two classes as generic arguments. The first one must implement the `IMessageSerializer` interface. The second one must implement the `IMessageTypeResolver` interface. Both classes can be passed as a normal argument through a factory method too. A class that implements the `IMessageTypeResolver` is needed to instruct the middleware where to find the destination message type in the message metadata when consuming and where to store it when producing.
+It's a middleware used to serialize and deserialize messages. Install the [KafkaFlow.Serializer](https://www.nuget.org/packages/KafkaFlow.Serializer/) package and add the `AddSerializer` extension method to your producer/consumer middlewares to use it. The method can receive two classes as generic arguments. The first one must implement the `IMessageSerializer` interface. The second one **is optional** and must implement the `IMessageTypeResolver` interface, if the parameter is not passed the `DefaultMessageTypeResolver` will be used. Both classes can be passed as a normal argument through a factory method too.
 
 #### These packages provide some commonly used serialization algorithms
 
@@ -18,6 +18,8 @@ public class Startup
                     ...
                     .AddMiddlewares(middlewares => middlewares
                         ...
+                        .AddSerializer<JsonMessageSerializer>() // Using the DefaultMessageTypeResolver
+                        ...
                         .AddSerializer<JsonMessageSerializer, YourTypeResolver>()
                         // or
                         .AddSerializer(
@@ -32,7 +34,9 @@ public class Startup
 }
 ```
 
-### Type Resolver sample
+## Message Type Resolver
+
+A type resolver is needed to instruct the middleware where to find the destination message type in the message metadata when consuming and where to store it when producing. The framework has the `DefaultMessageTypeResolver` that will be used omitting the second type parameter in the `AddSerializer` method. You can create your own implementation of `IMessageTypeResolver` to allow communication with other frameworks.
 
 ```csharp
 public class SampleMessageTypeResolver : IMessageTypeResolver
