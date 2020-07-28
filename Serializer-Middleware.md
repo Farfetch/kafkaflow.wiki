@@ -1,4 +1,4 @@
-It's a middleware used to serialize and deserialize messages. Install the [KafkaFlow.Serializer](https://www.nuget.org/packages/KafkaFlow.Serializer/) package and add the `AddSerializer` extension method to your producer/consumer middlewares to use it. The method can receive two classes as generic arguments. The first one must implement the `IMessageSerializer` interface. The second one **is optional** and must implement the `IMessageTypeResolver` interface, if the parameter is not passed the `DefaultMessageTypeResolver` will be used. Both classes can be passed as a normal argument through a factory method too.
+It's a middleware used to serialize and deserialize messages. Install the [KafkaFlow.Serializer](https://www.nuget.org/packages/KafkaFlow.Serializer/) package and add the `AddSerializer` extension method to your producer/consumer middlewares to use it. The method can receive two classes as generic arguments. The first one must implement the `IMessageSerializer` interface. The second one **is optional** and must implement the `IMessageTypeResolver` interface, if the parameter is not passed the `DefaultMessageTypeResolver` will be used. Both classes can be passed as a normal argument through a factory method too. For topics that have just one message type use the `AddSingleTypeSerializer` method.
 
 #### These packages provide some commonly used serialization algorithms
 
@@ -16,15 +16,19 @@ public class Startup
                 .WithBrokers(new[] { "localhost:9092" })
                 .AddProducer<ProductEventsProducer>(producer => producer
                     ...
-                    .AddMiddlewares(middlewares => middlewares
+                    .AddMiddlewares(middlewares => middleware
                         ...
                         .AddSerializer<JsonMessageSerializer>() // Using the DefaultMessageTypeResolver
-                        ...
+                        // or
                         .AddSerializer<JsonMessageSerializer, YourTypeResolver>()
                         // or
                         .AddSerializer(
                             resolver => new JsonMessageSerializer(...),
                             resolver => new YourTypeResolver(...))
+                        // or
+                        .AddSingleTypeSerializer<JsonMessageSerializer, YourMessageType>()
+                        // or
+                        .AddSingleTypeSerializer<YourMessageType>(resolver => new JsonMessageSerializer(...))
                         ...
                     )
                 )
