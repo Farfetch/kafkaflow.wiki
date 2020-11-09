@@ -8,17 +8,8 @@ It is important to note that these operations will be done over all application 
 services.AddKafka(kafka => kafka
     .AddCluster(cluster => cluster
         .WithBrokers(new[] { "localhost:9092" })
-        .EnableAdminMessages("kafka-flow.admin", Guid.NewGuid().ToString())
-        .AddProducer(
-             producerName,
-             producer => producer
-                  .DefaultTopic("test-topic")
-                  .AddMiddlewares(
-                      middlewares => middlewares
-                      .AddSerializer<ProtobufMessageSerializer>()
-                      .AddCompressor<GzipMessageCompressor>()
-                   )
-                   .WithAcks(Acks.All)
+        .EnableAdminMessages(
+             "kafka-flow.admin"  // the admin topic
         )
     )
 );
