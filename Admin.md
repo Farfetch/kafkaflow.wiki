@@ -20,7 +20,7 @@ services.AddKafka(kafka => kafka
 );
 ```
 ## Endpoints
-
+![Endpoints](http://prntscr.com/vg9ioo)
 ## Consumers
 
 ### Pause
