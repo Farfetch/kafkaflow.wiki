@@ -14,7 +14,7 @@ services.AddKafka(kafka => kafka
     )
 );
 ```
-## WEB API - Endpoints
+## Endpoints
 
 ## Consumers
 
