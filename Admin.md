@@ -124,7 +124,7 @@ adminProducer.ProduceAsync(new ChangeConsumerWorkerCount
 });
 ```
 
-# Consumer Group
+## Consumer Group
 
 ### Pause
 Pause all kafka consumers based on its groupId.
