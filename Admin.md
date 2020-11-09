@@ -20,7 +20,7 @@ services.AddKafka(kafka => kafka
 );
 ```
 ## Endpoints
-![Endpoints](http://prntscr.com/vg9ioo)
+![Endpoints](https://github.com/Farfetch/kafka-flow/blob/master/docs/consumer-flow.jpg)
 ## Consumers
 
 ### Pause
@@ -98,7 +98,7 @@ adminProducer.ProduceAsync(new RewindConsumerOffsetToDateTime
    ConsumerName = consumerName,
    DateTime = DateTime.Now
 });
-
+```
 ### Update Number of Worker 
 
 ## Consumer Group
