@@ -1,7 +1,7 @@
-KafkaFlow provides a [Web API](https://www.nuget.org/packages/KafkaFlow.Admin.WebApi/) where you can get details about the kafkaflow consumers and perform several administration operations over them. This can be manually (for example, using [swagger](https://swagger.io) interface on https://localhost:5001/swagger) or by any other applications using the available endpoints. 
-Furthermore, you can execute the operations publishing commands directly to the kafkaFlow admin topics using the class `AdminProducer`.
+KafkaFlow provides a [Web API](https://www.nuget.org/packages/KafkaFlow.Admin.WebApi/) where you can get details about the KafkaFlow consumers and perform several administration operations over them. This can be manually (for example, you can install and use [Swagger](https://swagger.io) interface on https://localhost:5001/swagger) or by any other applications using the available endpoints. 
+Furthermore, you can execute the operations publishing commands directly to the KafkaFlow admin topics using the class `AdminProducer`.
 
-It is important to note that these operations will be done over all application instances, that means if you have 10 machines running your application, **one single POST** to pause a specific consumer will pause the consumer in **all** the machines.
+It is important to note that these operations will be executed on all application instances, that means if you have 10 machines running your application, **one single POST** to pause a specific consumer will pause the consumer in **all** the machines.
 
 ## Configuring
 Install the following packages:
@@ -24,7 +24,7 @@ services.AddKafka(kafka => kafka
 ## Consumers
 
 ### Pause
-Pause all kafka consumers based on its name and groupId.
+Pause all Kafka consumers based on its name and groupId.
 
 Endpoint
 
@@ -37,7 +37,7 @@ adminProducer.ProduceAsync(new PauseConsumerByName { ConsumerName = consumerName
 ```
 
 ### Resume
-Resume all kafka consumers based on its name and groupId.
+Resume all Kafka consumers based on its name and groupId.
 
 Endpoint
 
@@ -50,7 +50,7 @@ adminProducer.ProduceAsync(new ResumeConsumerByName{ ConsumerName = consumerName
 ```
 
 ### Restart
-Restart all kafka consumers based on its name and groupId. This operation causes a partition rebalanced between the consumers.
+Restart all Kafka consumers based on its name and groupId. This operation will not change any offsets, it's a simple restart. The internal Confluent Consumer will be recreated. This operation causes a partition rebalanced between the consumers.
 
 Endpoint
 
@@ -63,7 +63,7 @@ adminProducer.ProduceAsync(new RestartConsumerByName{ ConsumerName = "consumerNa
 ```
 
 ### Reset Offsets
-Reset the offset of all topics listening by the kafka consumers with the name and groupId informed. To achieve this, kafka flow needs to stop the consumers, search for the lowest offset value in each topic, commit the new offsets, and then to restart the consumers. By doing this, a rebalanced of partitions between consumers will happen and **all messages contained in the topics will be reprocessed.**
+Reset the offset of all topics listening by the Kafka consumers with the name and groupId informed. To achieve this, KafkaFlow needs to stop the consumers, search for the lowest offset value in each topic/partition, commit these offsets, and restart the consumers. This operation causes a rebalance between the consumers. ** All topic messages will be reprocessed **
 
 Endpoint
 
@@ -76,7 +76,7 @@ adminProducer.ProduceAsync(new ResetConsumerOffset{ ConsumerName = "consumerName
 ```
 
 ### Rewind Offsets
-Rewind the offset of all topics listening by the kafka consumers with the name and groupId informed. To achieve this, kafkaflow needs to stop the consumers, for each topic search for the offset value closest to the datetime informed, commit the new offsets, and then to restart the consumers. By doing this a rebalance of partitions between consumers will happen.
+Rewind the offset of all topics listening by a Kafka consumer with its name and groupId. To achieve this, KafkaFlow needs to stop the consumers, search for the first offset before the DateTime informed, commit the new offsets, and restart the consumers. This operation causes a rebalance between the consumers.
 
 Endpoint
 
@@ -100,7 +100,7 @@ adminProducer.ProduceAsync(new RewindConsumerOffsetToDateTime
 });
 ```
 ### Change Number of Worker 
-Update the total of workers for the kafkaflow consumer with the name and groupId informed. This operation causes a partition rebalanced between the consumers.
+Change the numbers of workers (degree of parallelism) for the KafkaFlow consumer with the name and groupId informed. This operation causes a rebalance between the consumers.
 
 Endpoint
 
@@ -127,7 +127,7 @@ adminProducer.ProduceAsync(new ChangeConsumerWorkerCount
 ## Consumer Group
 
 ### Pause
-Pause all kafka consumers based on its groupId.
+Pause all Kafka consumers based on its groupId.
 
 Endpoint
 
@@ -140,7 +140,7 @@ adminProducer.ProduceAsync(new PauseConsumersByGroup{ GroupId = "groupId"});
 ```
 
 ### Resume
-Resume all kafka consumers based on groupId.
+Resume all Kafka consumers based on groupId.
 
 Endpoint
 
