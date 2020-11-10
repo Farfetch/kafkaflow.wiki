@@ -1,8 +1,7 @@
 Here is where KafkaFlow shines. Using KafkaFlow you have full control over how to consume the messages. Every consumer has its own [Workers](#workers) and [Middlewares](#middlewares) configuration. You can have multiple consumers consuming the same topic with different consumer groups or one consumer with multiple topics.
 
 ## Message Flow
-
-![Message Flow](https://github.com/Farfetch/kafka-flow/blob/master/docs/consumer-flow.jpg)
+![Message Flow](https://user-images.githubusercontent.com/233064/98690729-24bd8000-2365-11eb-8bd0-19e6aeeaebda.jpg)
 
 Every KafkaFlow consumer is composed by a group of components: [Kafka Consumer](#kafka-consumer), [Consumer Worker Pool](#consumer-worker-pool), [Distribution Strategy](#distribution-strategy), [Workers](#workers), [Middlewares](#middlewares), and [Offset Manager](#offset-manager).
 
