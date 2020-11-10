@@ -33,4 +33,4 @@ It is a component that receives all the offsets from the workers and orchestrate
 
 A sample consumer listening one topic with two [Workers](#workers) having a buffer size of 2 using the **BytesSum** distribution strategy.
 
-![Message Flow animated](https://github.com/Farfetch/kafka-flow/blob/master/docs/consumer-animation.gif)
+![consumer-animation](https://user-images.githubusercontent.com/233064/98690723-22f3bc80-2365-11eb-8453-04349abb103c.gif)
