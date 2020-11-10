@@ -20,7 +20,7 @@ services.AddKafka(kafka => kafka
 );
 ```
 ## Endpoints
-![Endpoints](https://github.com/Farfetch/kafka-flow/blob/master/docs/consumer-flow.jpg)
+![Admin-Endpoints](https://user-images.githubusercontent.com/233064/98679300-b58d5f00-2357-11eb-8cc0-f1a11be6e528.jpg)
 ## Consumers
 
 ### Pause
