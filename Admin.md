@@ -20,7 +20,9 @@ services.AddKafka(kafka => kafka
 );
 ```
 ## Endpoints
-![Admin-Endpoints](https://user-images.githubusercontent.com/233064/98679300-b58d5f00-2357-11eb-8cc0-f1a11be6e528.jpg)
+
+![admin-swagger-1](https://user-images.githubusercontent.com/233064/98698756-5129ca00-236e-11eb-9a70-e0f997050cd6.jpg)
+
 ## Consumers
 
 ### Pause
