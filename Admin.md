@@ -1,4 +1,4 @@
-KafkaFlow provides a [Web API](https://www.nuget.org/packages/KafkaFlow.Admin.WebApi/) where you can get details about the KafkaFlow consumers and perform several administration operations over them. This can be manually (for example, you can install and use [Swagger](https://swagger.io) interface on https://localhost:5001/swagger) or by any other applications using the available endpoints. 
+KafkaFlow provides a [Web API](https://www.nuget.org/packages/KafkaFlow.Admin.WebApi/) where you can get details about the KafkaFlow consumers and perform several administration operations over them. This can be manually (for example, you can install and use [Swagger](https://swagger.io)) or by any other applications using the available endpoints. 
 Furthermore, you can execute the operations publishing commands directly to the KafkaFlow admin topics using the class `AdminProducer`.
 
 It is important to note that these operations will be executed on all application instances, that means if you have 10 machines running your application, **one single POST** to pause a specific consumer will pause the consumer in **all** the machines.
