@@ -1,3 +1,4 @@
+-   [Setup](setup)
 -   [Packages](packages)
 -   [Consumers](consumers)
 -   [Producers](producers)
