@@ -16,42 +16,32 @@ public static void Main(string[] args)
 {
     Host
         .CreateDefaultBuilder(args)
-        .ConfigureServices(
-            (hostContext, services) =>
-            {
-                services
-                    .AddKafkaFlowHostedService(
-                        kafka => kafka
-                            .UseConsoleLog()
-                            .AddCluster(
-                                cluster => cluster
-                                    .WithBrokers(new[] { "localhost:9092" })
-                                    .AddConsumer(
-                                        consumer => consumer
-                                            .Topic("sample-topic")
-                                            .WithGroupId("sample-group")
-                                            .WithBufferSize(100)
-                                            .WithWorkersCount(10)
-                                            .AddMiddlewares(
-                                                middlewares => middlewares
-                                                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
-                                                    .AddTypedHandlers(
-                                                        handlers => handlers
-                                                            .AddHandler<SampleMessageHandler>())
-                                            )
-                                    )
-                                    .AddProducer(
-                                        "producer-name",
-                                        producer => producer
-                                            .DefaultTopic("sample-topic")
-                                            .AddMiddlewares(
-                                                middlewares => middlewares
-                                                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
-                                            )
-                                    )
-                            )
-                    );
-            })
+        .ConfigureServices((hostContext, services) =>
+        {
+            services.AddKafkaFlowHostedService(kafka => kafka
+                .UseConsoleLog()
+                .AddCluster(cluster => cluster
+                    .WithBrokers(new[] { "localhost:9092" })
+                    .AddConsumer(consumer => consumer
+                        .Topic("sample-topic")
+                        .WithGroupId("sample-group")
+                        .WithBufferSize(100)
+                        .WithWorkersCount(10)
+                        .AddMiddlewares(middlewares => middlewares
+                            .AddSerializer<NewtonsoftJsonMessageSerializer>()
+                            .AddTypedHandlers(handlers => handlers
+                                .AddHandler<SampleMessageHandler>())
+                        )
+                    )
+                    .AddProducer("producer-name", producer => producer
+                        .DefaultTopic("sample-topic")
+                        .AddMiddlewares(middlewares => middlewares
+                            .AddSerializer<NewtonsoftJsonMessageSerializer>()
+                        )
+                    )
+                )
+            );
+        })
         .Build()
         .Run();
 }
@@ -72,36 +62,28 @@ public static void Main(string[] args)
 ```csharp
 public void ConfigureServices(IServiceCollection services)
 {
-    services.AddKafka(
-        kafka => kafka
-            .UseConsoleLog()
-            .AddCluster(
-                cluster => cluster
-                    .WithBrokers(new[] { "localhost:9092" })
-                    .AddConsumer(
-                        consumer => consumer
-                            .Topic("sample-topic")
-                            .WithGroupId("sample-group")
-                            .WithBufferSize(100)
-                            .WithWorkersCount(10)
-                            .AddMiddlewares(
-                                middlewares => middlewares
-                                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
-                                    .AddTypedHandlers(
-                                        handlers => handlers
-                                            .AddHandler<SampleMessageHandler>())
-                            )
-                    )
-                    .AddProducer(
-                        "producer-name",
-                        producer => producer
-                            .DefaultTopic("sample-topic")
-                            .AddMiddlewares(
-                                middlewares => middlewares
-                                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
-                            )
-                    )
+    services.AddKafka(kafka => kafka
+        .UseConsoleLog()
+        .AddCluster(cluster => cluster
+            .WithBrokers(new[] { "localhost:9092" })
+            .AddConsumer(consumer => consumer
+                .Topic("sample-topic")
+                .WithGroupId("sample-group")
+                .WithBufferSize(100)
+                .WithWorkersCount(10)
+                .AddMiddlewares(middlewares => middlewares
+                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
+                    .AddTypedHandlers(handlers => handlers
+                        .AddHandler<SampleMessageHandler>())
+                )
             )
+            .AddProducer("producer-name", producer => producer
+                .DefaultTopic("sample-topic")
+                .AddMiddlewares(middlewares => middlewares
+                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
+                )
+            )
+        )
     );
 }
 
@@ -133,32 +115,25 @@ var configurator = new KafkaFlowConfigurator(
     new UnityDependencyConfigurator(unityContainer),
     kafka => kafka
         .UseConsoleLog()
-        .AddCluster(
-            cluster => cluster
-                .WithBrokers(new[] { "localhost:9092" })
-                .AddConsumer(
-                    consumer => consumer
-                        .Topic("sample-topic")
-                        .WithGroupId("sample-group")
-                        .WithBufferSize(100)
-                        .WithWorkersCount(10)
-                        .AddMiddlewares(
-                            middlewares => middlewares
-                                .AddSerializer<NewtonsoftJsonMessageSerializer>()
-                                .AddTypedHandlers(
-                                    handlers => handlers
-                                        .AddHandler<SampleMessageHandler>())
-                        )
+        .AddCluster(cluster => cluster
+            .WithBrokers(new[] { "localhost:9092" })
+            .AddConsumer(consumer => consumer
+                .Topic("sample-topic")
+                .WithGroupId("sample-group")
+                .WithBufferSize(100)
+                .WithWorkersCount(10)
+                .AddMiddlewares(middlewares => middlewares
+                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
+                    .AddTypedHandlers(handlers => handlers
+                        .AddHandler<SampleMessageHandler>())
                 )
-                .AddProducer(
-                    "producer-name",
-                    producer => producer
-                        .DefaultTopic("sample-topic")
-                        .AddMiddlewares(
-                            middlewares => middlewares
-                                .AddSerializer<NewtonsoftJsonMessageSerializer>()
-                        )
+            )
+            .AddProducer("producer-name", producer => producer
+                .DefaultTopic("sample-topic")
+                .AddMiddlewares(middlewares => middlewares
+                    .AddSerializer<NewtonsoftJsonMessageSerializer>()
                 )
+            )
         )
 );
 
