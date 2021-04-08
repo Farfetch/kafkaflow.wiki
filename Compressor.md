@@ -23,7 +23,8 @@ public class Startup
             )
         );
     }
-}```
+}
+```
 
 ## Compressor Middleware
 
