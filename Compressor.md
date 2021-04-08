@@ -1,5 +1,6 @@
 ## Native Compressor 
-It is the easier and native way of compressing messages in KafkaFlow, the compression and decompression are done by the Confluence producers and consumers, respectively, without any interference from KafkaFlow. The setup must be done only in the producers, consumers will identify compressed messages and decompress them automatically.
+
+It is the easier and native way of compressing messages, the compression and decompression are done by the Confluent Kafka client, without any interference by KafkaFlow. The setup must be done only in the producers, the consumers will identify compressed messages and decompress them automatically.
 
 The following compression types are supported:
 * Gzip
