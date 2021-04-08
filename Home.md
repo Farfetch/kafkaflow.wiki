@@ -4,7 +4,7 @@
 -   [Producers](producers)
 -   [Middlewares](middlewares)
 -   [Serializer](serializer-middleware)
--   [Compressor](compressor-middleware)
+-   [Compressor](compressor)
 -   [Typed Handler](typed-handler-middleware)
 -   [Dependency Injection](dependency-injection)
 -   [Log Handler](log-handler)
