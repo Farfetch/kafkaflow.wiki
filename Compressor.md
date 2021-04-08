@@ -17,7 +17,7 @@ public class Startup
             .AddCluster(cluster => cluster
                 .WithBrokers(new[] { "localhost:9092" })
                 .AddProducer<ProductEventsProducer>(producer => producer
-                        .WithCompression(CompressionType.Gzip)
+                    .WithCompression(CompressionType.Gzip)
                         ...
                     )
                 )
