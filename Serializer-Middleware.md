@@ -38,7 +38,7 @@ public class Startup
 }
 ```
 
-## Schema Registry
+## Schema Registry support
 Serializer middlewares can be used along with schema registry allowing the evolution of schemas according to the configured compatibility setting.
 
 Install the [KafkaFlow.SchemaRegistry](https://www.nuget.org/packages/KafkaFlow.SchemaRegistry/) package, configure the schema registry broker, and use one of the following packages to use all the schema registry integration features.
