@@ -1,6 +1,6 @@
-KafkaFlow provides a UI Dashboard where you can visualize information related to your consumers and make use of all operations available on [KafkaFlow.Admin.WebApi](https://github.com/Farfetch/kafka-flow/wiki/admin). 
+KafkaFlow provides a Dashboard where you can visualize information related to your consumers and make use of all operations available on [KafkaFlow.Admin.WebApi](https://github.com/Farfetch/kafka-flow/wiki/admin). 
 
-It is important to note that the UI Dashboard runs, shows information, and manages the consumers on all application instances, which means if you have 10 machines running your application, the dashboard will be running in every instance and any operation will affect the consumer in all the machines.
+It is important to note that the Dashboard runs, shows information, and manages the consumers on all application instances, which means if you have 10 machines running your application, the dashboard will be running in every instance and any operation will affect the consumer in all the machines.
 
 ## Configuring
 Install the following packages:
@@ -30,9 +30,7 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IHostApp
 ```
 
 ## Accessing
-The dashboard is available at `/kafka-flow` and is refreshed every 5 seconds with telemetry data. 
-
-It is shown the partition assignment, lag, and status of each consumer/instance.
+The dashboard UI is available at `/kafka-flow` and is refreshed every 5 seconds with telemetry data available at the endpoint `/kafka-flow/telemetry`. 
 
 ![image](https://user-images.githubusercontent.com/233064/124478023-1d773680-dd7b-11eb-89e4-41a1f4f36a6f.png)
 
