@@ -9,3 +9,4 @@
 -   [Dependency Injection](dependency-injection)
 -   [Log Handler](log-handler)
 -   [Admin](admin)
+-   [Dashboard](dashboard)
