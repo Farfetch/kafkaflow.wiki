@@ -30,6 +30,6 @@ public void Configure(IApplicationBuilder app, IWebHostEnvironment env, IHostApp
 ```
 
 ## Accessing
-The dashboard is available at `/kafka-flow` and it's refreshed at 5 seconds with telemetry data. 
+The dashboard is available at `/kafka-flow` and is refreshed every 5 seconds with telemetry data. 
 
 ![image](https://user-images.githubusercontent.com/233064/124466528-1cd7a380-dd6d-11eb-8269-a662d3e9b691.png)
