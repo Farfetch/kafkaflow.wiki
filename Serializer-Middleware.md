@@ -48,29 +48,37 @@ Install the [KafkaFlow.SchemaRegistry](https://www.nuget.org/packages/KafkaFlow.
 -   [KafkaFlow.Serializer.SchemaRegistry.ConfluentProtobuf](https://www.nuget.org/packages/KafkaFlow.Serializer.ConfluentProtobuf/)
 
 ```csharp
- services.AddKafka(
-	kafka => kafka
-		.AddCluster(
-			cluster => cluster
-				.WithBrokers(new[] { "localhost:9092" })
-				.WithSchemaRegistry(config => config.Url = "localhost:8081")
-				.AddProducer(
-					...
-					.AddMiddlewares(
-						middlewares => middlewares
-							.AddSerializer(
-								resolver => new ConfluentAvroSerializer(
-									resolver,
-									new AvroSerializerConfig
-									{
-										AutoRegisterSchemas = true,
-										SubjectNameStrategy = SubjectNameStrategy.Record
-									}))
-					)
-				)
-			)
-		);
+public class Startup
+{
+    public void ConfigureServices(IServiceCollection services)
+    {
+        services.AddKafka(
+            kafka => kafka
+                .AddCluster(
+                    cluster => cluster
+                        .WithBrokers(new[] { "localhost:9092" })
+                        .WithSchemaRegistry(config => config.Url = "localhost:8081")
+                        .AddProducer(
+                            ...
+                            .AddMiddlewares(
+                                middlewares => middlewares
+                                    .AddSerializer(
+                                        resolver => new ConfluentAvroSerializer(
+                                            resolver,
+                                            new AvroSerializerConfig{ SubjectNameStrategy = SubjectNameStrategy.Record })))
+                        )
+                    )
+            );
+    }
+}
 ```
+
+
+In order to be able to publish multiple type messages per topic, `SubjectNameStrategy.Record` or `SubjectNameStrategy.TopicRecord` must be used. 
+
+You can see a detailed explanation [here](https://docs.confluent.io/platform/current/schema-registry/serdes-develop/index.html#subject-name-strategy).
+
+
 
 ## Message Type Resolver
 
