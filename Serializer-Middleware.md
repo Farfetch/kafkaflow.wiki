@@ -2,8 +2,8 @@ It's a middleware used to serialize and deserialize messages. Install the [Kafka
 
 #### These packages provide some commonly used serialization algorithms
 
--   [KafkaFlow.Serializer.ProtoBuf](https://www.nuget.org/packages/KafkaFlow.Compressor.Gzip/)
--   [KafkaFlow.Serializer.Json](https://www.nuget.org/packages/KafkaFlow.Serializer.Json/)
+-   [KafkaFlow.Serializer.ProtoBufNet](https://www.nuget.org/packages/KafkaFlow.Serializer.ProtobufNet/)
+-   [KafkaFlow.Serializer.JsonCore](https://www.nuget.org/packages/KafkaFlow.Serializer.JsonCore/)
 -   [KafkaFlow.Serializer.NewtonsoftJson](https://www.nuget.org/packages/KafkaFlow.Serializer.NewtonsoftJson/)
 
 ```csharp
@@ -36,6 +36,40 @@ public class Startup
         );
     }
 }
+```
+
+## Schema Registry
+Serializer middlewares can be used along with schema registry allowing the evolution of schemas according to the configured compatibility setting.
+
+Install the [KafkaFlow.SchemaRegistry](https://www.nuget.org/packages/KafkaFlow.SchemaRegistry/) package, configure the schema registry broker, and use one of the following packages to use all the schema registry integration features.
+
+-   [KafkaFlow.Serializer.SchemaRegistry.ConfluentJson](https://www.nuget.org/packages/KafkaFlow.Serializer.SchemaRegistry.ConfluentJson/)
+-   [KafkaFlow.Serializer.SchemaRegistry.ConfluentAvro](https://www.nuget.org/packages/KafkaFlow.Serializer.SchemaRegistry.ConfluentAvro/)
+-   [KafkaFlow.Serializer.SchemaRegistry.ConfluentProtobuf](https://www.nuget.org/packages/KafkaFlow.Serializer.ConfluentProtobuf/)
+
+```csharp
+ services.AddKafka(
+	kafka => kafka
+		.AddCluster(
+			cluster => cluster
+				.WithBrokers(new[] { "localhost:9092" })
+				.WithSchemaRegistry(config => config.Url = "localhost:8081")
+				.AddProducer(
+					...
+					.AddMiddlewares(
+						middlewares => middlewares
+							.AddSerializer(
+								resolver => new ConfluentAvroSerializer(
+									resolver,
+									new AvroSerializerConfig
+									{
+										AutoRegisterSchemas = true,
+										SubjectNameStrategy = SubjectNameStrategy.Record
+									}))
+					)
+				)
+			)
+		);
 ```
 
 ## Message Type Resolver
