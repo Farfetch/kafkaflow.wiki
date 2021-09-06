@@ -1,6 +1,6 @@
 -   [Setup](setup)
 -   [Packages](packages)
--   [Authentication](auth)
+-   [Authentication](authentication)
 -   [Consumers](consumers)
 -   [Producers](producers)
 -   [Middlewares](middlewares)
