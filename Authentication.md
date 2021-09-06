@@ -4,21 +4,21 @@ KafkaFlow sends all the security information to [Confluent Kafka Client](https:/
 
 ```csharp
   services.AddKafka(
-	kafka => kafka
-	  .UseConsoleLog()
-	  .AddCluster(
-		cluster => cluster
-		  .WithBrokers(new[] {"localhost:9092"})
-		  .WithSchemaRegistry(config => config.Url = "localhost:8081")
-		  .WithSecurityInformation(
-			information =>
-			{
-			  information.SaslMechanism = SaslMechanism.Plain;
-			  information.SaslPassword = "pwd";
-			  information.SaslUsername = "user";
-			  information.SecurityProtocol = SecurityProtocol.SaslPlaintext;
-			  information.EnableSslCertificateVerification = true;
-			  ...
-			})
+    kafka => kafka
+        .UseConsoleLog()
+        .AddCluster(
+            cluster => cluster
+                .WithBrokers(new[] {"localhost:9092"})
+                .WithSchemaRegistry(config => config.Url = "localhost:8081")
+                .WithSecurityInformation(information =>
+                {
+                  information.SaslMechanism = SaslMechanism.Plain;
+                  information.SaslPassword = "pwd";
+                  information.SaslUsername = "user";
+                  information.SecurityProtocol = SecurityProtocol.SaslPlaintext;
+                  information.EnableSslCertificateVerification = true;
+                  ...
+                })
+                ...
             ...
 ```
