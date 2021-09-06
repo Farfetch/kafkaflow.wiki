@@ -1,4 +1,4 @@
-It's a middleware used to serialize and deserialize messages. Install the [KafkaFlow.Serializer](https://www.nuget.org/packages/KafkaFlow.Serializer/) package and add the `AddSerializer` extension method to your producer/consumer middlewares to use it. The method can receive two classes as generic arguments. The first one must implement the `IMessageSerializer` interface. The second one **is optional** and must implement the `IMessageTypeResolver` interface, if the parameter is not passed then the `DefaultMessageTypeResolver` will be used. Both classes can be passed as a normal argument through a factory method too. For topics that have just one message type use the `AddSingleTypeSerializer` method.
+It's a middleware used to serialize and deserialize messages. Install the [KafkaFlow.Serializer](https://www.nuget.org/packages/KafkaFlow.Serializer/) package and add the `AddSerializer` extension method to your producer/consumer middlewares to use it. The method can receive two classes as generic arguments. The first one must implement the `IMessageSerializer` interface. The second one **is optional** and must implement the `IMessageTypeResolver` interface, if the parameter is not passed then the `DefaultTypeResolver` will be used. Both classes can be passed as a normal argument through a factory method too. For topics that have just one message type use the `AddSingleTypeSerializer` method.
 
 #### These packages provide some commonly used serialization algorithms
 
@@ -60,19 +60,19 @@ public class Startup
                         .WithSchemaRegistry(config => config.Url = "localhost:8081")
                         .AddProducer(
                             ...
-                            .AddMiddlewares(
-                                middlewares => middlewares
-                                    .AddSerializer(
-                                        resolver => new ConfluentAvroSerializer(
-                                            resolver,
-                                            new AvroSerializerConfig{ SubjectNameStrategy = SubjectNameStrategy.Record })))
+                            .AddMiddlewares(middlewares => 
+                                    middlewares.AddSchemaRegistryAvroSerializer(new AvroSerializerConfig{ SubjectNameStrategy = SubjectNameStrategy.TopicRecord })
+                        )
+                       .AddConsumer(
+                            ...
+                            .AddMiddlewares(middlewares => middlewares.AddSchemaRegistryAvroSerializer()
                         )
                     )
             );
     }
 }
 ```
-
+[ConfluentAvro](https://www.nuget.org/packages/KafkaFlow.Serializer.SchemaRegistry.ConfluentAvro/) and [ConfluentProtobuf](https://www.nuget.org/packages/KafkaFlow.Serializer.ConfluentProtobuf/) type resolvers can support multiple types per topic however, due to json serialization format used by [confluent-kafka-dotnet](https://docs.confluent.io/platform/current/clients/confluent-kafka-dotnet/_site/api/Confluent.SchemaRegistry.Serdes.JsonSerializer-1.html), [ConfluentJson](https://www.nuget.org/packages/KafkaFlow.Serializer.SchemaRegistry.ConfluentJson/) type resolver can only resolve a single type of message per topic. 
 
 In order to be able to publish multiple type messages per topic, `SubjectNameStrategy.Record` or `SubjectNameStrategy.TopicRecord` must be used. 
 
@@ -82,7 +82,7 @@ You can see a detailed explanation [here](https://docs.confluent.io/platform/cur
 
 ## Message Type Resolver
 
-A type resolver is needed to instruct the middleware where to find the destination message type in the message metadata when consuming and where to store it when producing. The framework has the `DefaultMessageTypeResolver` that will be used omitting the second type parameter in the `AddSerializer` method. You can create your own implementation of `IMessageTypeResolver` to allow communication with other frameworks.
+A type resolver is needed to instruct the middleware where to find the destination message type in the message metadata when consuming and where to store it when producing. The framework has the `DefaultTypeResolver` that will be used omitting the second type parameter in the `AddSerializer` method. You can create your own implementation of `IMessageTypeResolver` to allow communication with other frameworks.
 
 ```csharp
 public class SampleMessageTypeResolver : IMessageTypeResolver
