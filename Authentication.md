@@ -5,7 +5,6 @@ KafkaFlow sends all the security information to [Confluent Kafka Client](https:/
 ```csharp
   services.AddKafka(
     kafka => kafka
-        .UseConsoleLog()
         .AddCluster(
             cluster => cluster
                 .WithBrokers(new[] {"localhost:9092"})
